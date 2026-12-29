@@ -29,5 +29,10 @@ test("renders development preview metadata", async () => {
     response.headers.get("content-type") ?? "",
     /^text\/html\b/i,
   );
-  assert.match(await response.text(), developmentPreviewMeta);
+  const html=await response.text();
+  assert.match(html, developmentPreviewMeta);
+  assert.match(html, /800 QUESTION INSTANCES/);
+  assert.match(html, /Kendrick-style practice/);
+  assert.match(html, /Buckinghamshire-style practice/);
+  assert.match(html, /Ten distinct practice sets/);
 });
