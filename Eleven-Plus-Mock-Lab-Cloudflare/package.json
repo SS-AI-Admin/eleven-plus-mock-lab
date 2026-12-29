@@ -10,13 +10,15 @@
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vite",
     "build": "vinext build",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
-    "test": "npm run build && node --test tests/rendered-html.test.mjs",
+    "test": "npm run test:bank && npm run typecheck:app && npm run build && node --test tests/rendered-html.test.mjs",
     "validate:artifact": "wrangler deploy --config wrangler.jsonc --dry-run",
     "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
     "build:cloudflare": "vinext build",
     "deploy:cloudflare": "npm run build:cloudflare && wrangler deploy --config wrangler.jsonc",
-    "check:cloudflare": "npm run build:cloudflare && wrangler deploy --config wrangler.jsonc --dry-run"
+    "check:cloudflare": "npm run build:cloudflare && wrangler deploy --config wrangler.jsonc --dry-run",
+    "test:bank": "node --experimental-strip-types --test tests/question-bank.test.mjs",
+    "typecheck:app": "tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
